@@ -1,9 +1,9 @@
+// Configuração fixa do estudante (Turma 9C, Chamada 28)
 const CONFIG_ALUNO = {
   turma: "9C",
   numeroChamada: 28,
   apiUrl: "https://profbt.com.br"
 };
-
 
 // Guarda o PIN apenas em memória durante a sessão atual
 let pinSessao = "";
@@ -79,7 +79,6 @@ function validarNotaEditor(texto) {
     return { valido: true, valor: null };
   }
 
-  // Aceita apenas dígitos com opcional separador decimal (. ou ,)
   if (!/^\d+([.,]\d+)?$/.test(limpo)) {
     return { valido: false, valor: null };
   }
@@ -305,4 +304,5 @@ function carregarBoletim() {
     corpoTabela.appendChild(linha);
   });
 
-
+  // Atualiza os valores dos cards no topo da página
+  const mediaGeralFinal = totalDisciplinasComMedia > 0
