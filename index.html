@@ -18,62 +18,101 @@
       <div class="aluno-badge">
         <span>Estudante:</span>
         <strong>Estudante Exemplo</strong>
+        <span class="separador">|</span>
+        <span>Turma:</span>
+        <strong>9C</strong>
+        <span class="separador">|</span>
+        <span>Chamada:</span>
+        <strong>28</strong>
       </div>
     </header>
 
-    <!-- Área superior com os 5 cards de resumo -->
-    <section class="cards-resumo">
-      <div class="card">
-        <span class="card-titulo">Média Geral</span>
-        <strong class="card-valor" id="media-geral">—</strong>
-        <span class="card-detalhe">Escala de 0 a 10</span>
+    <!-- Área de Acesso por PIN -->
+    <section class="acesso-secao" id="secao-acesso">
+      <div class="acesso-info">
+        <strong>Acesso ao Boletim</strong>
+        <span>9º Ano • Turma 9C • Chamada 28</span>
       </div>
-
-      <div class="card">
-        <span class="card-titulo">Total de Faltas</span>
-        <strong class="card-valor" id="total-faltas">—</strong>
-        <span class="card-detalhe">Soma dos trimestres</span>
-      </div>
-
-      <div class="card">
-        <span class="card-titulo">Bom Desempenho</span>
-        <strong class="card-valor destaque-bom" id="qtd-bom">—</strong>
-        <span class="card-detalhe">Média 6,0 ou maior</span>
-      </div>
-
-      <div class="card">
-        <span class="card-titulo">Precisam de Atenção</span>
-        <strong class="card-valor destaque-atencao" id="qtd-atencao">—</strong>
-        <span class="card-detalhe">Média abaixo de 6,0</span>
-      </div>
-
-      <div class="card">
-        <span class="card-titulo">Frequência Geral</span>
-        <strong class="card-valor" id="frequencia-valor">92%</strong>
-        <span class="card-detalhe" id="frequencia-texto">Frequência adequada</span>
-      </div>
+      <form class="acesso-form" id="form-acesso">
+        <label for="input-pin" class="sr-only">PIN</label>
+        <input 
+          type="password" 
+          id="input-pin" 
+          placeholder="Digite seu PIN" 
+          autocomplete="off" 
+          required
+        >
+        <button type="submit" class="btn btn-primario" id="btn-entrar">Entrar</button>
+      </form>
+      <p class="mensagem-status" id="msg-acesso" aria-live="polite"></p>
     </section>
 
-    <!-- Área principal com a tabela responsiva -->
-    <main class="tabela-secao">
-      <div class="tabela-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>Disciplina</th>
-              <th>1º Tri</th>
-              <th>2º Tri</th>
-              <th>3º Tri</th>
-              <th>Média</th>
-              <th>Faltas</th>
-              <th>Situação</th>
-            </tr>
-          </thead>
-          <!-- O JavaScript vai preencher este corpo automaticamente -->
-          <tbody id="tabela-corpo"></tbody>
-        </table>
+    <!-- Conteúdo do Boletim (exibido após validar o PIN) -->
+    <div id="conteudo-boletim" class="oculto">
+      <!-- Barra de ações para edição e salvamento -->
+      <div class="barra-acoes">
+        <div class="acoes-botoes">
+          <button type="button" class="btn btn-primario" id="btn-alterar">Alterar dados</button>
+          <button type="button" class="btn btn-sucesso oculto" id="btn-salvar">Salvar alterações</button>
+          <button type="button" class="btn btn-secundario oculto" id="btn-cancelar">Cancelar</button>
+        </div>
+        <p class="mensagem-status" id="msg-edicao" aria-live="polite"></p>
       </div>
-    </main>
+
+      <!-- Área superior com os 5 cards de resumo -->
+      <section class="cards-resumo">
+        <div class="card">
+          <span class="card-titulo">Média Geral</span>
+          <strong class="card-valor" id="media-geral">—</strong>
+          <span class="card-detalhe">Escala de 0 a 10</span>
+        </div>
+
+        <div class="card">
+          <span class="card-titulo">Total de Faltas</span>
+          <strong class="card-valor" id="total-faltas">—</strong>
+          <span class="card-detalhe">Soma dos trimestres</span>
+        </div>
+
+        <div class="card">
+          <span class="card-titulo">Bom Desempenho</span>
+          <strong class="card-valor destaque-bom" id="qtd-bom">—</strong>
+          <span class="card-detalhe">Média 6,0 ou maior</span>
+        </div>
+
+        <div class="card">
+          <span class="card-titulo">Precisam de Atenção</span>
+          <strong class="card-valor destaque-atencao" id="qtd-atencao">—</strong>
+          <span class="card-detalhe">Média abaixo de 6,0</span>
+        </div>
+
+        <div class="card">
+          <span class="card-titulo">Frequência Geral</span>
+          <strong class="card-valor" id="frequencia-valor">92%</strong>
+          <span class="card-detalhe" id="frequencia-texto">Frequência adequada</span>
+        </div>
+      </section>
+
+      <!-- Área principal com a tabela responsiva -->
+      <main class="tabela-secao">
+        <div class="tabela-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Disciplina</th>
+                <th>1º Tri</th>
+                <th>2º Tri</th>
+                <th>3º Tri</th>
+                <th>Média</th>
+                <th>Faltas</th>
+                <th>Situação</th>
+              </tr>
+            </thead>
+            <!-- O JavaScript vai preencher este corpo automaticamente -->
+            <tbody id="tabela-corpo"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
   </div>
 
   <!-- Conecta o arquivo de lógica em JavaScript -->
