@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boletim Digital - 9º Ano</title>
+  <!-- Conecta o arquivo de estilos -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Cabeçalho do Boletim -->
+    <header class="cabecalho">
+      <div>
+        <h1>Boletim Digital</h1>
+        <p class="subtitulo">9º Ano • Ensino Fundamental</p>
+      </div>
+      <div class="aluno-badge">
+        <span>Estudante:</span>
+        <strong>Estudante Exemplo</strong>
+      </div>
+    </header>
+
+    <!-- Área superior com os 5 cards de resumo -->
+    <section class="cards-resumo">
+      <div class="card">
+        <span class="card-titulo">Média Geral</span>
+        <strong class="card-valor" id="media-geral">—</strong>
+        <span class="card-detalhe">Escala de 0 a 10</span>
+      </div>
+
+      <div class="card">
+        <span class="card-titulo">Total de Faltas</span>
+        <strong class="card-valor" id="total-faltas">—</strong>
+        <span class="card-detalhe">Soma dos trimestres</span>
+      </div>
+
+      <div class="card">
+        <span class="card-titulo">Bom Desempenho</span>
+        <strong class="card-valor destaque-bom" id="qtd-bom">—</strong>
+        <span class="card-detalhe">Média 6,0 ou maior</span>
+      </div>
+
+      <div class="card">
+        <span class="card-titulo">Precisam de Atenção</span>
+        <strong class="card-valor destaque-atencao" id="qtd-atencao">—</strong>
+        <span class="card-detalhe">Média abaixo de 6,0</span>
+      </div>
+
+      <div class="card">
+        <span class="card-titulo">Frequência Geral</span>
+        <strong class="card-valor" id="frequencia-valor">92%</strong>
+        <span class="card-detalhe" id="frequencia-texto">Frequência adequada</span>
+      </div>
+    </section>
+
+    <!-- Área principal com a tabela responsiva -->
+    <main class="tabela-secao">
+      <div class="tabela-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Disciplina</th>
+              <th>1º Tri</th>
+              <th>2º Tri</th>
+              <th>3º Tri</th>
+              <th>Média</th>
+              <th>Faltas</th>
+              <th>Situação</th>
+            </tr>
+          </thead>
+          <!-- O JavaScript vai preencher este corpo automaticamente -->
+          <tbody id="tabela-corpo"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Conecta o arquivo de lógica em JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
