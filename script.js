@@ -1,9 +1,9 @@
-// Configuração fixa do estudante (Turma 9C, Chamada 28)
 const CONFIG_ALUNO = {
   turma: "9C",
   numeroChamada: 28,
   apiUrl: "https://profbt.com.br"
 };
+
 
 // Guarda o PIN apenas em memória durante a sessão atual
 let pinSessao = "";
